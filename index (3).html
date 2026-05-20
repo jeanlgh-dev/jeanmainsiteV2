@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Web Premium | Sites haut de gamme pour commerces locaux</title>
+  <meta name="description" content="Création de sites web haut de gamme pour commerces locaux en Belgique. Design moderne, SEO local, hébergement sécurisé. Région d'Attert et Arlon." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://votresite.github.io/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ CURSOR ══ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- ══ LOADER ══ -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <span class="loader-line"></span>
+      <p class="loader-text">STUDIO WEB</p>
+    </div>
+  </div>
+
+  <!-- ══ HEADER ══ -->
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+      <span class="header-label" data-i18n="menu">MENU</span>
+    </div>
+
+    <a href="#hero" class="header-logo" aria-label="Accueil">
+      <svg id="logoRotate" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="19" cy="19" r="18" stroke="currentColor" stroke-width="1"/>
+        <path d="M11 13h9a7 7 0 0 1 0 14h-9V13z" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M20 19l8 7" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="19" cy="19" r="2" fill="currentColor" opacity="0.4"/>
+      </svg>
+    </a>
+
+    <div class="header-right">
+      <!-- Lang switcher -->
+      <div class="lang-switcher">
+        <button class="lang-btn active" id="btnFR" onclick="setLang('fr')">FR</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#contact" class="header-cta" data-i18n="contact_me">Me contacter</a>
+    </div>
+  </header>
+
+  <!-- ══ NAV OVERLAY (Vertical) ══ -->
+  <nav class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay-inner">
+      <ul class="nav-links">
+        <li><a href="#services" data-num="01" data-i18n="nav_services">Services</a></li>
+        <li><a href="#projects" data-num="02" data-i18n="nav_projects">Réalisations</a></li>
+        <li><a href="#process"  data-num="03" data-i18n="nav_process">Processus</a></li>
+        <li><a href="#contact"  data-num="04" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <p class="nav-tagline" data-i18n="tagline">Design. Code. Élégance.</p>
+    </div>
+  </nav>
+
+  <!-- ══ HERO — Parallax + WebGL Shader Background ══ -->
+  <section class="hero" id="hero">
+    <!-- WebGL Shader canvas background -->
+    <canvas id="heroShader" class="hero-shader-canvas"></canvas>
+
+    <!-- Couche grille fine -->
+    <div class="parallax-layer layer-grid" data-speed="0.15"></div>
+
+    <!-- Couche orbs décoratifs -->
+    <div class="parallax-layer layer-orbs" data-speed="0.30">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Lignes obliques -->
+    <div class="parallax-layer layer-lines" data-speed="0.45">
+      <svg class="deco-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="900" x2="500" y2="0"   stroke="rgba(176,196,222,0.18)" stroke-width="1"/>
+        <line x1="200" y1="900" x2="700" y2="0"  stroke="rgba(176,196,222,0.10)" stroke-width="1"/>
+        <line x1="900" y1="0" x2="1440" y2="600" stroke="rgba(176,196,222,0.12)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Contenu Hero -->
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">Création de sites web</p>
+      <h1 class="hero-title">
+        <span class="split-line" data-i18n="hero_title_1">Haut de gamme</span>
+        <em class="split-line" data-i18n="hero_title_2">pour commerces locaux.</em>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">Design moderne &nbsp;·&nbsp; Rapidité &nbsp;·&nbsp; SEO local &nbsp;·&nbsp; Hébergement sécurisé</p>
+      <a href="#contact" class="btn-primary hero-btn">
+        <span data-i18n="contact_me">Me contacter</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span data-i18n="scroll">Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES + WHY ══ -->
+  <section class="section services-why" id="services">
+    <header class="section-header reveal-block">
+      <span class="section-num">01</span>
+      <h2 class="section-title highlight-title" data-split>
+        <span data-i18n="services_title">Services &amp; </span><em class="highlight-word" data-i18n="services_em">avantages</em>
+      </h2>
+      <p class="section-sub" data-i18n="services_sub">Tout ce qu'il faut pour rayonner en ligne — sans compromis.</p>
+    </header>
+
+    <div class="sw-grid">
+      <!-- Colonne gauche : services -->
+      <div class="sw-col services-col">
+        <p class="col-label" data-i18n="what_i_do">Ce que je fais</p>
+        <div class="services-list">
+
+          <article class="service-item reveal-block" data-delay="0">
+            <div class="service-icon">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="1"/><path d="M4 14h32" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="13" cy="11" r="1" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s1_title">Site vitrine sur mesure</h3>
+              <p data-i18n="s1_desc">Conçu pour convertir vos visiteurs en clients. Identité unique, jamais un template.</p>
+            </div>
+          </article>
+
+          <article class="service-item reveal-block" data-delay="60">
+            <div class="service-icon">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="4" width="16" height="28" rx="2" stroke="currentColor" stroke-width="1"/><rect x="26" y="10" width="10" height="18" rx="1.5" stroke="currentColor" stroke-width="1"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s2_title">Responsive mobile parfait</h3>
+              <p data-i18n="s2_desc">Chaque écran, chaque appareil. Aucun compromis sur l'expérience utilisateur.</p>
+            </div>
+          </article>
+
+          <article class="service-item reveal-block" data-delay="120">
+            <div class="service-icon">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1"/><path d="M20 6c0 0-6 6-6 14s6 14 6 14M20 6c0 0 6 6 6 14s-6 14-6 14M6 20h28" stroke="currentColor" stroke-width="1"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s3_title">SEO local &amp; Google Maps</h3>
+              <p data-i18n="s3_desc">Mots-clés locaux, balises optimisées, fiche Google My Business. Soyez trouvable.</p>
+            </div>
+          </article>
+
+          <article class="service-item reveal-block" data-delay="180">
+            <div class="service-icon">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/><path d="M12 18h16M12 23h10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s4_title">Formulaire de contact</h3>
+              <p data-i18n="s4_desc">Intégration Formspree — vos clients vous écrivent directement, sans friction.</p>
+            </div>
+          </article>
+
+          <article class="service-item reveal-block" data-delay="240">
+            <div class="service-icon">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="8" y="16" width="24" height="18" rx="2" stroke="currentColor" stroke-width="1"/><path d="M14 16v-4a6 6 0 0 1 12 0v4" stroke="currentColor" stroke-width="1"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s5_title">Hébergement GitHub + SSL</h3>
+              <p data-i18n="s5_desc">Gratuit, rapide, sécurisé. Votre site disponible partout dans le monde.</p>
+            </div>
+          </article>
+
+          <article class="service-item reveal-block" data-delay="300">
+            <div class="service-icon">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 6v6M20 28v6M6 20h6M28 20h6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="1"/><path d="M16 20l2.5 2.5 5-5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s6_title">Maintenance &amp; suivi</h3>
+              <p data-i18n="s6_desc">Je reste disponible après la mise en ligne. Mises à jour, corrections, évolutions.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Colonne droite : pourquoi -->
+      <div class="sw-col why-col">
+        <p class="col-label" data-i18n="why_me">Pourquoi me choisir</p>
+
+        <div class="why-cards">
+          <div class="why-glass reveal-block" data-delay="80">
+            <span class="why-roman">I</span>
+            <div>
+              <h3 data-i18n="w1_title">Rapidité d'exécution</h3>
+              <p data-i18n="w1_desc">Livré en quelques jours, pas en semaines. Pas de lourdeur, juste du travail bien fait.</p>
+            </div>
+          </div>
+          <div class="why-glass reveal-block" data-delay="160">
+            <span class="why-roman">II</span>
+            <div>
+              <h3 data-i18n="w2_title">Code propre &amp; léger</h3>
+              <p data-i18n="w2_desc">Pas de CMS lourd. Du HTML/CSS/JS optimisé : performance max, zéro vulnérabilité.</p>
+            </div>
+          </div>
+          <div class="why-glass reveal-block" data-delay="240">
+            <span class="why-roman">III</span>
+            <div>
+              <h3 data-i18n="w3_title">Design vraiment moderne</h3>
+              <p data-i18n="w3_desc">Inspiré des meilleures références mondiales. Pas un template — une création unique.</p>
+            </div>
+          </div>
+          <div class="why-glass reveal-block" data-delay="320">
+            <span class="why-roman">IV</span>
+            <div>
+              <h3 data-i18n="w4_title">Prix étudiants</h3>
+              <p data-i18n="w4_desc">Prestations haut de gamme à tarifs accessibles. Qualité maximale, investissement raisonnable.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-badge reveal-block" data-delay="400">
+          <p class="badge-num">100%</p>
+          <p class="badge-label" data-i18n="badge_label">Sites livrés<br/>à temps</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS — TextRotate showcase ══ -->
+  <section class="section projects" id="projects">
+    <header class="section-header reveal-block">
+      <span class="section-num">02</span>
+      <h2 class="section-title highlight-title" data-split>
+        <span data-i18n="projects_title">Exemples de </span><em class="highlight-word" data-i18n="projects_em">réalisations</em>
+      </h2>
+      <p class="section-sub" data-i18n="projects_sub">Des projets pensés pour performer et séduire.</p>
+    </header>
+
+    <div class="projects-showcase">
+      <!-- Left: image display -->
+      <div class="project-image-panel">
+        <div class="project-img-frame">
+          <img id="projectMainImg" src="" alt="Réalisation" />
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-img-tag" id="projectTag">Arlon</div>
+      </div>
+
+      <!-- Right: TextRotate info -->
+      <div class="project-info-panel">
+        <div class="project-rotate-label" data-i18n="current_project">Projet actuel</div>
+        <div class="project-title-rotate" id="projectTitleRotate">
+          <span class="project-rotate-text" id="projectRotateTitle">Boulangerie Artisanale</span>
+        </div>
+        <div class="project-desc-wrap">
+          <p class="project-rotate-desc" id="projectRotateDesc">Site vitrine avec galerie de produits, SEO local optimisé pour Arlon et prise de commande en ligne.</p>
+        </div>
+
+        <!-- Dot navigation -->
+        <div class="project-dots" id="projectDots">
+          <button class="pdot active" data-idx="0"></button>
+          <button class="pdot" data-idx="1"></button>
+          <button class="pdot" data-idx="2"></button>
+          <button class="pdot" data-idx="3"></button>
+        </div>
+
+        <!-- Nav arrows -->
+        <div class="project-nav">
+          <button class="proj-arrow" id="projPrev" aria-label="Précédent">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="proj-arrow" id="projNext" aria-label="Suivant">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROCESS ══ -->
+  <section class="section process" id="process">
+    <header class="section-header reveal-block">
+      <span class="section-num">03</span>
+      <h2 class="section-title highlight-title" data-split>
+        <span data-i18n="process_title">Le </span><em class="highlight-word" data-i18n="process_em">processus</em>
+      </h2>
+      <p class="section-sub" data-i18n="process_sub">Quatre étapes, un résultat parfait.</p>
+    </header>
+
+    <div class="timeline">
+      <div class="timeline-track">
+        <div class="timeline-progress" id="timelineProgress"></div>
+      </div>
+
+      <div class="timeline-item reveal-block" data-delay="0">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-step">01</span>
+          <h3 data-i18n="t1_title">Rencontre</h3>
+          <p data-i18n="t1_desc">On discute de vos besoins, votre secteur, vos clients cibles. Pas de formulaire — une vraie conversation.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-block" data-delay="120">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-step">02</span>
+          <h3 data-i18n="t2_title">Design</h3>
+          <p data-i18n="t2_desc">Maquette visuelle sur mesure. Vous validez l'identité avant que la moindre ligne de code ne soit écrite.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-block" data-delay="240">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-step">03</span>
+          <h3 data-i18n="t3_title">Développement</h3>
+          <p data-i18n="t3_desc">Code propre, optimisé, rapide. Chaque détail soigné, chaque pixel à sa place.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-block" data-delay="360">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-step">04</span>
+          <h3 data-i18n="t4_title">Mise en ligne</h3>
+          <p data-i18n="t4_desc">Déploiement sur GitHub Pages avec SSL. Votre site est live, référencé, prêt à accueillir vos clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT + Wave Background ══ -->
+  <section class="section contact" id="contact">
+    <!-- Wave background canvas -->
+    <canvas id="waveCanvas" class="wave-canvas"></canvas>
+
+    <header class="section-header reveal-block" style="position:relative;z-index:2;">
+      <span class="section-num">04</span>
+      <h2 class="section-title highlight-title" data-split>
+        <span data-i18n="contact_title">Me </span><em class="highlight-word" data-i18n="contact_em">contacter</em>
+      </h2>
+      <p class="section-sub" data-i18n="contact_sub">Un projet ? Une question ? Je réponds sous 24 h.</p>
+    </header>
+
+    <div class="contact-grid" style="position:relative;z-index:2;">
+      <form class="contact-form glass-form reveal-block" action="https://formspree.io/f/xeedegpw" method="POST" id="contactForm" data-delay="0">
+        <div class="form-group">
+          <label for="name" data-i18n="form_name">Votre nom</label>
+          <input type="text" id="name" name="name" placeholder="Jean Dupont" required autocomplete="name"/>
+        </div>
+        <div class="form-group">
+          <label for="email" data-i18n="form_email">Votre email</label>
+          <input type="email" id="email" name="email" placeholder="jean@exemple.be" required autocomplete="email"/>
+        </div>
+        <div class="form-group">
+          <label for="business" data-i18n="form_business">Votre commerce</label>
+          <input type="text" id="business" name="business" placeholder="Boulangerie, coiffeur, restaurant…"/>
+        </div>
+        <div class="form-group">
+          <label for="message" data-i18n="form_message">Votre message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet…" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          <span id="btnLabel" data-i18n="send_message">Envoyer le message</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+        <p class="form-success" id="formSuccess" data-i18n="form_success">Message envoyé — je vous réponds rapidement.</p>
+      </form>
+
+      <div class="contact-aside reveal-block" data-delay="120">
+        <div class="map-glass">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d80000!2d5.68!3d49.74!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c069d8e3c9a3b9%3A0x40099ab2f4d67020!2sAttert!5e0!3m2!1sfr!2sbe!4v1680000000000!5m2!1sfr!2sbe"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Localisation — Attert / Arlon"></iframe>
+        </div>
+        <div class="contact-info-cards">
+          <div class="info-card glass-card">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong data-i18n="service_zone">Zone de service</strong>
+              <p>Attert · Arlon · Province du Luxembourg</p>
+            </div>
+          </div>
+          <div class="info-card glass-card">
+            <span class="info-icon">⚡</span>
+            <div>
+              <strong data-i18n="response_time">Délai de réponse</strong>
+              <p data-i18n="response_time_val">Sous 24 heures</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-logo">STUDIO WEB</p>
+      <p class="footer-copy">© <span id="year"></span> &nbsp;·&nbsp; <span data-i18n="footer_copy">Design &amp; développement artisanal</span> &nbsp;·&nbsp; Belgique</p>
+      <div class="footer-links">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#projects" data-i18n="nav_projects">Réalisations</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
